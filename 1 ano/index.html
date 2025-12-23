@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1° Ano de Muitos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: #f9f7f2;
+            background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 1px, transparent 1px, transparent 2px);
+            color: #1a1a1a;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        /* Newspaper Grid Layout */
+        .newspaper {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            border: 2px double #1a1a1a;
+            padding: 20px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+        }
+        /* Header */
+        header {
+            grid-column: 1 / -1;
+            text-align: center;
+            border-bottom: 2px double #1a1a1a;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+        .subheadline {
+            font-size: 1.5rem;
+            font-style: italic;
+        }
+        .edition {
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+        /* Photos */
+        .photo-container {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #1a1a1a;
+            background: #f9f7f2;
+        }
+        .photo {
+            width: 100%;
+            height: auto;
+            filter: grayscale(100%);
+            transition: filter 0.3s ease;
+        }
+        .photo:hover {
+            filter: grayscale(0%);
+        }
+        .headline-photo {
+            grid-column: 1 / 3;
+            grid-row: 2;
+        }
+        .supporting-photo {
+            grid-column: 3;
+            grid-row: 2 / 4;
+        }
+        /* Text Sections */
+        .chronicle {
+            grid-column: 1 / -1;
+            grid-row: 4;
+            text-align: justify;
+            padding: 20px;
+            border: 1px solid #1a1a1a;
+            background: rgba(255,255,255,0.5);
+        }
+        .love-list {
+            grid-column: 3;
+            grid-row: 4;
+            padding: 20px;
+            border: 1px solid #1a1a1a;
+            background: rgba(255,255,255,0.5);
+        }
+        .love-list ul {
+            list-style: none;
+            padding: 0;
+        }
+        .love-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+        .love-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+            color: #1a1a1a;
+        }
+        /* Spotify Section */
+        .spotify {
+            grid-column: 1 / -1;
+            grid-row: 5;
+            text-align: center;
+            padding: 20px;
+            border: 2px double #1a1a1a;
+            background: rgba(255,255,255,0.5);
+        }
+        .spotify iframe {
+            border: 1px solid #1a1a1a;
+            border-radius: 0;
+        }
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .newspaper {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .headline {
+                font-size: 2rem;
+            }
+            .subheadline {
+                font-size: 1.2rem;
+            }
+            .headline-photo, .supporting-photo, .small-photo {
+                grid-column: 1;
+                grid-row: auto;
+            }
+            .chronicle, .love-list {
+                grid-column: 1;
+                grid-row: auto;
+            }
+            .spotify {
+                grid-column: 1;
+                grid-row: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="newspaper">
+        <header class="fade-in">
+            <h1 class="headline">EU TE AMO</h1>
+            <p class="subheadline">Um pouco da nossa história eternizada digitalmente</p>
+            <p class="edition" id="date-edition">Edition: 1 Year of Love</p>
+        </header>
+        
+        <div class="photo-container headline-photo fade-in">
+            <img src="imagens/WhatsApp Image 2025-12-22 at 14.09.00.jpeg" alt="Headline Photo" class="photo">
+        </div>
+        
+        <div class="photo-container supporting-photo fade-in">
+            <img src="imagens/WhatsApp Image 2025-12-22 at 14.09.06.jpeg" alt="Supporting Photo 1" class="photo">
+             <section class="love-list fade-in">
+            <img src="imagens/" alt="">
+            <h2>8 Coisas Que Me Faz Te Amar</h2>
+            <ul>
+                <li>Amo Seus Jeitinho</li>
+                <li>Amo Seu Carinho</li>
+                <li>Amo Seus Beijos</li>
+                <li>Amo Seu Olhar</li>
+                <li>Amo Sua Dedicação</li>
+                <li>Amo Suas expressões</li>
+                <li>Amo Te Irritar</li>
+                <li>Amo Te Ver</li>
+                <li>Amo Te Sentir</li>
+                <li>Amo Te Tocar</li>
+                <li>Amo Nossas Bricadeiras</li>
+                <li>Amo Você Por Completa</li>
+                <li>Eu Te Amo</li>
+            </ul>
+        </section>
+        </div>
+        
+        <section class="chronicle fade-in">
+            <h2>Um Pouco da Nossa Enorme história</h2>
+            <p>Quem Diria, aqueles dois adolescentes que se conheceram por acaso na academia revezando uma polia, hoje completariam um ano, se voltassemos nesse dia e falassemos para aqueles dois o que acontecería a partir daquele dia, com toda certeza do mundo eles nos chamariam de loucos (apesar de que realmente nós somos um pouco loucos). Se falassemos o que aconteceria no ano de 2024 eles com certeza perguntariam como nós aguentamos passar por tudo aquilo, isso em todos os aspectos: Estudos, Duvidas sobre o futuro, e o mais importante: Nós. Foi um ano que sem sombra de duvidas nos testou ao limite: brigas, desentiementos e atitudes que nos afastavam cada vez mais um do outro, mas, com certeza o ano mais importante para nós, o ano que a gente realmente entendeu que por mais que dificeís que sejam nossos problemas, fomos destinados um para o outro, que sem o outro não conseguimos viver, que juntos a gente se completa sempre (eu sendo o Au e você o Tista), não podemos esquecer que foi nesse ano que aprendemos a nossa principal viturde que nos trouxe até aqui. A Conversa, seja em momentos fáceis, dificeís, assustos chatos porém importantes ou assusntos bobos mas que fizeram com que a gente se aproximassem cada vez mais, para fechar o ano de 2024, o momento mais esperado. O Pedido, não vou mentir, senti medo, angústia, e um turbilhão de sentimentos. Se me perguntassem sinceramente, o que esperava de nós, eu responderia que não achava que iriamos muito longe, por motivos que sabemos os quais, mas que estava disposto a tentar tudo o que era possivel e tudo que estivesse em meu alcance para te fazer a namorada mais feliz do mundo, que estava disposto a mudar comportamentos que eu considerava bobos que te incomodávam,que aprenderia a me expressar melhor, falar mais do que sentia, e principalmente a te respeitar e te proteger. E assim eu fui, com todos os sentimentos que estava sentindo, criei coragem, arrumei uma pequena surpresa (até arrumei o quarto) e fiquei te esperando. Quando a campainha tocou meu coração disparou, não sabia se te atendia, se colocava o celular pra gravar, se guardava a caixinha com as alianças no bolsa ou se corria pra te atender, mas no fim consegui resolver meus problemas de decisão momentânea. Ajoelhei em sua frente, nesse exato momento (você ansiosa como sempre) vi seu rosto balancando antes mesmo de eu perguntar "Quer namorar comigo?". Ali, naquele momento, ajoelhado no meio do quarto, vencendo minha vergonha, timidez e as duvidas de que seria de nós no futuro, tudo se calou ao ouvir (ou ver) o seu "Sim", com eles se calou tambem aquele turbilhão de sentimentos que nem sabia o que significava, pois nunca tinha sentido algo parecido, e fui tomado por um sentimento chamdo "amor". Dali pra frente, só pra trás, realmente tudo que eu pensei que pudesse dar errado, aconteceu, completamente ao contrário, ganhei uma parceira para as minhas retardadices, para meus momentos intimos e principalmente (Denovo essa palavra) momentos díficeis que voce me ajudou superar. Entre os melhores momentos de nossas vidas e pequenas brigas que naoão deixamos virar grandes com nossas conversas delicadas, sempre tentando corrigir pontos fracos de um casal sem experiência, haviamos nós, dois jovens apredendo a lidar com o amor. E agora, o que tenho a falar depois de um ano juntos, só que tenho certeza que você foi a minha melhor escolha, mesmo nunca sendo uma opção, e que eu agradeco firmemente por te ter ao meu lado, dividindo todos os tipos de momentos. Eu Te Amo Ana Clara, voce se tornou o meu maior Bem nesse ultimo ano, e vai ser por muitos e muitos mais, Eu Te Amo Meu Amor, Meu Bem, Minha melhor Companhia, Obrigado por sempre estar aqui do meu lado!</p>
+        </section>
+        
+    </div>
+
+    <script>
+        // Dynamic Date in Header
+        document.getElementById('date-edition').innerHTML += ' - ' + new Date().toLocaleDateString();
+
+        // Fade-in Animation on Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
